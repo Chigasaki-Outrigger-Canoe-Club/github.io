@@ -279,3 +279,6 @@ html body .news-filter-btn.is-active {
 @media (max-width: 768px) {
   .divider-section { padding: 30px 0; }
 }
+
+/* トップの JOIN US：「体験の流れを見る」の下に LINEオープンチャットへの案内 */
+.contact-overlay .about-link--line { display: table; margin-top: 18px; }
