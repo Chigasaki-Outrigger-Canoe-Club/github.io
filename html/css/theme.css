@@ -326,3 +326,9 @@ html body .contact-overlay { position: static; max-width: 560px; background: non
   html body .side-toc-bar { background: var(--ink, #12203f); }
   html body .side-toc a.is-active { color: var(--ink, #12203f); font-weight: 600; }
 }
+
+/* 8 日本語の見出しの字間を詰める（広げすぎない、ふつうの文字組みに） */
+html body .section-title { letter-spacing: 0.03em; }
+html body .page-hero-title { letter-spacing: 0.05em; }
+html body .hero-title { letter-spacing: 0.05em; }
+html body .post-title { letter-spacing: 0.03em; }
