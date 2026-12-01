@@ -301,3 +301,7 @@ html body .step-list > li { padding: 18px 0 !important; }
 html body .step-list > li::before { content: counter(step) ". " !important; position: static !important; display: inline !important; font-family: inherit !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: inherit !important; }
 html body .step-list strong { display: inline !important; }
 html body .step-list strong::after { content: ""; display: block; height: 4px; }
+
+/* 3 見出しの下の短い色の線をやめる（大会ページも） */
+html body .section-title::after { display: none !important; }
+html body .section-title { padding-bottom: 0 !important; margin-bottom: 20px !important; font-weight: 600 !important; }
