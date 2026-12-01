@@ -309,3 +309,13 @@ html body .section-title { padding-bottom: 0 !important; margin-bottom: 20px !im
 /* 4 表：見れば分かる「項目／内容」などの見出し行を出さない（.no-head の表だけ。文字はスプレッドシートに残る） */
 html body .info-table.no-head thead { display: none; }
 html body .info-table.no-head { border-top: 1px solid rgba(18, 32, 63, 0.25); }
+
+/* 6 JOIN US：写真の上に半透明の白い箱を重ねるのをやめ、写真（左）と文（右）を並べる。スマホは写真が上 */
+html body .contact-hero { display: grid; grid-template-columns: 1.15fr 1fr; height: auto; min-height: 0; padding: 0; background: var(--paper, #fff); align-items: stretch; }
+html body .contact-photo { background: url("../../images/sites/COMMON/mc10_217.webp") center 30% / cover no-repeat; min-height: 440px; }
+html body .contact-overlay { position: static; max-width: 560px; background: none; box-shadow: none; border-radius: 0; padding: 64px 8% 64px 7%; align-self: center; }
+@media (max-width: 768px) {
+  html body .contact-hero { grid-template-columns: 1fr; }
+  html body .contact-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  html body .contact-overlay { max-width: none; padding: 36px 22px 44px; }
+}
