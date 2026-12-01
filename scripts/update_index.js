@@ -92,9 +92,8 @@ function postInfo(a) {
   return { excerpt };
 }
 
-const LOGO = "images/sites/COMMON/chigasaki_logo_touka_v3.webp";
 
-// カード 1 枚の中身（写真＋写真の下の帯（クラブ名）、分類と日付、題、書き出し）
+// カード 1 枚の中身（写真、分類と日付、題、書き出し）。写真の上の帯（COCC のロゴ）は 2026-12-01 にやめた
 // 「読む時間（N MIN）」は、投稿からの時間と間違えやすいので出さない（2026-11-25）
 // thumbClass / bodyClass / titleClass は、トップの NEWS と一覧ページで名前が違うため
 function cardInner(a, i, thumbClass, bodyClass, titleClass) {
@@ -102,7 +101,7 @@ function cardInner(a, i, thumbClass, bodyClass, titleClass) {
   const slug = categorySlug(a.category);
   const label = displayLabel(a);
   const cat = label ? `<span class="news-cat news-cat--${slug}">${escapeHtml(label)}</span>` : "";
-  return `<span class="${thumbClass} card-media">${thumb(a, i)}<span class="card-overlay"><span class="card-by"><img src="${fromPage(LOGO)}" alt="" loading="lazy">COCC</span></span></span>
+  return `<span class="${thumbClass} card-media">${thumb(a, i)}</span>
               <span class="${bodyClass} card-body">
                 <span class="card-meta">${cat}<span class="card-date">${escapeHtml(a.date)}</span></span>
                 <span class="${titleClass} card-title">${escapeHtml(a.title)}</span>
