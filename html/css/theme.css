@@ -319,3 +319,10 @@ html body .contact-overlay { position: static; max-width: 560px; background: non
   html body .contact-photo { min-height: 0; aspect-ratio: 4 / 3; }
   html body .contact-overlay { max-width: none; padding: 36px 22px 44px; }
 }
+
+/* 7 左の目次：「CONTENTS」の赤い英字をやめ、「このページ」を灰色で。今いる項目の印も紺に */
+@media (min-width: 1200px) {
+  html body .side-toc-label { font-family: inherit; font-size: 12px; letter-spacing: 0.08em; color: #5c6475; }
+  html body .side-toc-bar { background: var(--ink, #12203f); }
+  html body .side-toc a.is-active { color: var(--ink, #12203f); font-weight: 600; }
+}
