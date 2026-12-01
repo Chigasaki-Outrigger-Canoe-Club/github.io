@@ -1677,7 +1677,7 @@ html body .page-hero--logo { align-items: flex-end; }   /* Ho'aikane：文字は
   .page-intro .intro-text { font-size: 1rem; line-height: 1.95; }
 }
 
-/* LINEオープンチャットの案内（各ページの一番下） */
+/* LINE公式アカウントの案内（各ページの一番下） */
 .line-qa .section-inner { border-top: 1px solid rgba(18, 32, 63, 0.12); padding-top: 40px; }
 .line-qa .line-qa-title { font-size: 1.15rem; margin: 0 0 12px; letter-spacing: 0.04em; }
 .line-qa .btn { margin: 8px 0 4px; }
