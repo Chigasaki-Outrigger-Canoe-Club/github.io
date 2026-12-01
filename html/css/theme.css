@@ -282,3 +282,16 @@ html body .news-filter-btn.is-active {
 
 /* トップの JOIN US：「体験の流れを見る」の下に LINEオープンチャットへの案内 */
 .contact-overlay .about-link--line { display: table; margin-top: 18px; }
+
+/* =========================================================
+   2026-12-01 「人が作ったような」見直し
+   ========================================================= */
+/* 1 記事カード：影・枠・丸いタグをやめ、雑誌の目次のように。分類と日付は小さな文字で「海外レース ／ 2026-10-17」 */
+html body .post-card a { box-shadow: none !important; border: 0 !important; background: transparent !important; transform: none !important; }
+html body .post-card a:hover { box-shadow: none !important; transform: none !important; }
+html body .post-card a:hover .card-title { text-decoration: underline; text-underline-offset: 3px; }
+html body .card-body { padding: 10px 0 0 !important; }
+html body .card-meta { justify-content: flex-start !important; gap: 0 !important; color: #5c6475; font-size: 12px; }
+html body .card-meta .news-cat { border: 0 !important; padding: 0 !important; background: none !important; color: inherit !important; font-size: inherit !important; border-radius: 0 !important; font-weight: 500; }
+html body .card-meta .news-cat::after { content: "\3000／\3000"; }
+html body .card-date { margin-left: 0 !important; color: inherit; }
