@@ -206,7 +206,7 @@ document.querySelectorAll('.global-nav a').forEach(a => {
   aside.className = 'side-toc';
   aside.setAttribute('aria-label', (pageToc && pageToc.getAttribute('aria-label')) || 'Contents');
   if (items.length) {
-    aside.innerHTML = '<p class="side-toc-label">CONTENTS</p><div class="side-toc-track"><span class="side-toc-bar" aria-hidden="true"></span><ol></ol></div>';
+    aside.innerHTML = '<p class="side-toc-label">' + (document.documentElement.lang === 'en' ? 'On this page' : 'このページ') + '</p><div class="side-toc-track"><span class="side-toc-bar" aria-hidden="true"></span><ol></ol></div>';
   } else {
     aside.classList.add('side-toc--pages-only');
   }
