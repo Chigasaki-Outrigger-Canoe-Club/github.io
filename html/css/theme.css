@@ -330,3 +330,25 @@ html body .section-title { letter-spacing: 0.03em; }
 html body .page-hero-title { letter-spacing: 0.05em; }
 html body .hero-title { letter-spacing: 0.05em; }
 html body .post-title { letter-spacing: 0.03em; }
+
+/* トップの文中リンク（代表メッセージを読む・MORE・体験の流れを見る・ご相談はLINE公式アカウントへ）
+   2026-12-01：矢印をやめ、まわりの文章と同じ明朝の文字に。紺の文字に細い下線だけ。マウスを乗せると下線が消える */
+html body .about-link,
+html body .news-more {
+  font-family: var(--mincho);
+  font-size: clamp(13px, 2.2vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink, #12203f);
+  border-bottom: 0;
+  padding-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: opacity 0.2s ease;
+}
+html body .about-link::after,
+html body .news-more::after { content: none; display: none; }
+html body .news-more { font-size: 14px; letter-spacing: 0.08em; }
+html body .about-link:hover,
+html body .news-more:hover { opacity: 1; color: var(--ink, #12203f); text-decoration-color: transparent; }
