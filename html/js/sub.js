@@ -623,3 +623,11 @@ document.addEventListener('keydown', e => {
     show(m >= 5 && m <= 10 ? 0 : 1);
   });
 })();
+
+// ページ下の「©2026 …」の年を、見ている日の年に自動で変える（毎年の手直しをなくす。2026-12-05）
+(function () {
+  var y = new Date().getFullYear();
+  document.querySelectorAll('.footer-copy').forEach(function (el) {
+    el.textContent = el.textContent.replace(/©\s?\d{4}/, '©' + y);
+  });
+})();
