@@ -1,3 +1,13 @@
+// アクセス解析の設定ファイル（js/analytics.js）を読み込む。測定 ID が空なら何もしない（docs/ANALYTICS.md）
+(function () {
+  var me = document.currentScript;
+  if (!me || !me.src) return;
+  var a = document.createElement('script');
+  a.src = new URL('analytics.js', me.src).href;
+  a.async = true;
+  document.head.appendChild(a);
+})();
+
 // ===============================
 // スムーススクロール
 // ===============================

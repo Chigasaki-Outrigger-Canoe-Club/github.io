@@ -330,3 +330,6 @@ html body .section-title { letter-spacing: 0.03em; }
 html body .page-hero-title { letter-spacing: 0.05em; }
 html body .hero-title { letter-spacing: 0.05em; }
 html body .post-title { letter-spacing: 0.03em; }
+
+/* アクセス解析を使っているときの、ページ下の一文 */
+.footer-analytics { font-size: 11px; opacity: 0.7; margin: 6px 0 0; line-height: 1.6; }
