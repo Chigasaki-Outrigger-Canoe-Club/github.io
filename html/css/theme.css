@@ -331,6 +331,9 @@ html body .page-hero-title { letter-spacing: 0.05em; }
 html body .hero-title { letter-spacing: 0.05em; }
 html body .post-title { letter-spacing: 0.03em; }
 
+/* アクセス解析を使っているときの、ページ下の一文 */
+.footer-analytics { font-size: 11px; opacity: 0.7; margin: 6px 0 0; line-height: 1.6; }
+
 /* トップの文中リンク（代表メッセージを読む・MORE・体験の流れを見る・ご相談はLINE公式アカウントへ）
    2026-12-01：矢印をやめ、まわりの文章と同じ明朝の文字に。紺の文字に細い下線だけ。マウスを乗せると下線が消える */
 html body .about-link,

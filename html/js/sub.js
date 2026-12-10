@@ -1,3 +1,13 @@
+// アクセス解析の設定ファイル（js/analytics.js）を読み込む。測定 ID が空なら何もしない（docs/ANALYTICS.md）
+(function () {
+  var me = document.currentScript;
+  if (!me || !me.src) return;
+  var a = document.createElement('script');
+  a.src = new URL('analytics.js', me.src).href;
+  a.async = true;
+  document.head.appendChild(a);
+})();
+
 // =========================================================
 // sub.js  サブページ共通の動き
 // トップページの script.js から、スライドショー以外の部分を
@@ -621,5 +631,13 @@ document.addEventListener('keydown', e => {
     }
     const m = new Date().getMonth() + 1;
     show(m >= 5 && m <= 10 ? 0 : 1);
+  });
+})();
+
+// ページ下の「©2026 …」の年を、見ている日の年に自動で変える（毎年の手直しをなくす。2026-12-05）
+(function () {
+  var y = new Date().getFullYear();
+  document.querySelectorAll('.footer-copy').forEach(function (el) {
+    el.textContent = el.textContent.replace(/©\s?\d{4}/, '©' + y);
   });
 })();
