@@ -22,8 +22,8 @@ const OUT = path.join(ROOT, "_site");
 
 // 記事などの中に書かれている、元のサイトの住所
 const SOURCE_URL = "https://chigasaki-outrigger-canoe-club.github.io/github.io/";
-// 公開するサイトの住所。独自ドメインを取ったら、ここを書き換える（例："https://cocc.jp/"）
-const PUBLIC_URL = "https://chigasaki-outrigger-canoe-club.github.io/github.io/";
+// 公開するサイトの住所（独自ドメイン。XServerドメインで取得）
+const PUBLIC_URL = "https://cocc-chigasaki.com/";
 
 const P = path.posix;
 

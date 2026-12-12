@@ -22,9 +22,19 @@
 
 GitHub のリポジトリ → Settings → Pages → 「Build and deployment」の Source を **GitHub Actions** にする。
 
-## 独自ドメインを取ったら
+## 独自ドメイン（cocc-chigasaki.com）
+
+- サイトの住所は **https://cocc-chigasaki.com/** 。前の住所（…github.io/github.io/）で開いても、自動でこちらへ移る。
+- ドメインは XServerドメインで取得（2026/12/13、自動更新、期限 2027/12/13）。
+- XServerドメインの「DNSレコード設定」に入れてあるもの（消さない）：
+  - A（ホスト名なし）：185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153
+  - CNAME（www）：chigasaki-outrigger-canoe-club.github.io
+- GitHub → Settings → Pages → Custom domain に `cocc-chigasaki.com`、「Enforce HTTPS」にチェック。
+
+### ドメインを変えるとき（参考）
+
 
 1. ドメインの会社の管理画面で、DNS を GitHub Pages に向ける（GitHub の説明「Managing a custom domain for your GitHub Pages site」のとおり）。
 2. GitHub → Settings → Pages → Custom domain にドメインを入れて Save。「Enforce HTTPS」にチェック。
-3. `scripts/build_site.js` の `PUBLIC_URL` を新しい住所にする（例：`"https://cocc.jp/"`）。SNS で共有したときの URL に使われる。
-4. ドメインにすると URL の `/github.io/` の部分がなくなる（例：`https://cocc.jp/kids`）。
+3. `scripts/build_site.js` の `PUBLIC_URL` を新しい住所にする（今は `"https://cocc-chigasaki.com/"`）。SNS で共有したときの URL に使われる。
+4. ドメインにすると URL の `/github.io/` の部分がなくなる（例：`https://cocc-chigasaki.com/kids`）。
