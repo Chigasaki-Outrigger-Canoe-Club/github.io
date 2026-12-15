@@ -169,6 +169,12 @@ function main() {
     }
   }
   write(".nojekyll", "");
+  // スマホのホーム画面・ブラウザのタブ用アイコンを、サイトの一番上にも置く
+  // （ページの指定を読まずに一番上だけを見に来るアプリ・ブラウザがあるため）
+  const ICONS = "images/sites/COMMON/icons/";
+  write("apple-touch-icon.png", fs.readFileSync(path.join(ROOT, ICONS + "apple-touch-icon.png")));
+  write("apple-touch-icon-precomposed.png", fs.readFileSync(path.join(ROOT, ICONS + "apple-touch-icon.png")));
+  write("favicon.ico", fs.readFileSync(path.join(ROOT, ICONS + "favicon.ico")));
   // Google にページの一覧を伝える（Search Console に登録してある）
   write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.sort().map(u => `  <url><loc>${u}</loc></url>\n`).join("") + "</urlset>\n");
