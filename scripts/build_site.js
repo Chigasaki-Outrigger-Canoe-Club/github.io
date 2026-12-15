@@ -140,6 +140,7 @@ function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
   const files = [...walk("html"), ...walk("images"), "site.webmanifest"];
   let pages = 0;
+  const urls = [];   // sitemap.xml に載せるページ
   for (const src of files) {
     const pub = toPublic(src);
     if (pub === null) continue;
@@ -148,6 +149,7 @@ function main() {
       const text = fs.readFileSync(path.join(ROOT, src), "utf8");
       write(pub, rewriteHtml(text, src, pub));
       pages++;
+      if (!text.includes('name="robots" content="noindex"')) urls.push(PUBLIC_URL + encodeURI(pageUrl(pub)));
       // 前の住所（…/html/sites/kids.html など）で開いた人を、新しい住所へ案内する
       const to = PUBLIC_URL + pageUrl(pub);
       write(src, `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex">` +
@@ -167,6 +169,10 @@ function main() {
     }
   }
   write(".nojekyll", "");
+  // Google にページの一覧を伝える（Search Console に登録してある）
+  write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.sort().map(u => `  <url><loc>${u}</loc></url>\n`).join("") + "</urlset>\n");
+  write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${PUBLIC_URL}sitemap.xml\n`);
   console.log(`公開用のサイトを _site/ に作りました（ページ ${pages} 枚）。`);
 }
 
