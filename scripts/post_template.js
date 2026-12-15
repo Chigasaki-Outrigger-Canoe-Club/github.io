@@ -127,9 +127,8 @@ ${images.map(u => `          <li><img src="${escapeHtml(u)}" alt="" loading="laz
           <ul>
             <li><a href="../../sites/about.html">クラブについて</a></li>
             <li><a href="../../sites/beginners.html">初めての方へ</a></li>
-            <li class="has-sub"><a href="../../sites/membership.html">会員案内</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="会員案内の中を開く"></button>
+            <li class="has-sub"><a href="../../sites/membership.html">会員案内・会費</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="会員案内・会費の中を開く"></button>
               <ul class="sub-menu">
-                <li><a href="../../sites/membership.html#fee">会費</a></li>
                 <li><a href="../../sites/membership.html#time">活動時間</a></li>
               </ul>
             </li>
