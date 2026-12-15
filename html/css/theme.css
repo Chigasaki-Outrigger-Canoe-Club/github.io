@@ -25,7 +25,7 @@ html, body { background: var(--paper); color: var(--ink); font-family: var(--got
 
 /* ---------- 英字の見出し：太い競技風の書体から、細身のセリフ体へ ---------- */
 .logo-text-pc, .logo-text-mobile, .about-label, .contact-label, .news-label, .footer-title,
-.page-hero-en, .section-label, .stat-num, .race-card-en, .year-tab, .post-back a,
+.page-hero-en, .section-label, .stat-num, .race-card-en, .post-back a,
 .step-list > li::before {
   font-family: var(--display);
   font-weight: 500;
@@ -39,7 +39,6 @@ html, body { background: var(--paper); color: var(--ink); font-family: var(--got
 .section-label  { font-size: clamp(26px, 4.4vw, 44px); letter-spacing: 0.14em; color: var(--ink); }
 .stat-num       { font-size: clamp(30px, 4.6vw, 48px); letter-spacing: 0.08em; }
 .race-card-en   { font-size: clamp(24px, 3.8vw, 36px); letter-spacing: 0.12em; }
-.year-tab       { font-size: 17px; letter-spacing: 0.12em; padding: 7px 14px 6px; }
 .step-list > li::before { font-family: var(--gothic); font-size: 26px; font-weight: 500; letter-spacing: 0.04em; color: var(--sun); top: 18px; }
 .contact-label  { color: var(--ink); }
 /* 数字は英字見出しの書体（Cormorant Garamond）を使わず、本文と同じ書体にする */
@@ -55,9 +54,7 @@ html, body { background: var(--paper); color: var(--ink); font-family: var(--got
 /* ---------- 差し色：見出しの下線、リンク、日付 ---------- */
 .section-title::after { background: var(--sun); }
 .theme-hoaikane .section-title::after { background: var(--rose, #d6246e); }   /* Ho'aikane はマゼンタ */
-.sched-date, .sched-note { color: var(--sea); }
-.sched-link, .post-body a, .faq details p a, .schedule-table td a:hover { color: var(--sea); }
-.sched-row.has-more:hover { background: rgba(61, 127, 141, 0.06); }
+.post-body a, .faq details p a { color: var(--sea); }
 .global-nav a::after { background: var(--sun); }
 .global-nav li a:hover { color: #f3c9b6; }
 
@@ -70,10 +67,7 @@ html, body { background: var(--paper); color: var(--ink); font-family: var(--got
 
 .btn, .page-toc a { border-color: var(--ink); color: var(--ink); background: transparent; border-radius: 999px; }
 .page-toc a:hover, .btn:hover { background: var(--ink); color: var(--paper); }
-.year-tab { border-color: var(--ink); color: var(--ink); background: transparent; border-radius: 999px; }
-.year-tab:hover, .year-tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
-.sched-list, .section-inner .sched-list { border-top-color: var(--ink); }
 .news-left { border-bottom-color: var(--line); }
 .news-progress span { background: var(--ink); }
 .news-item a { background: #fff; border-color: var(--line); }
@@ -251,9 +245,7 @@ html body.theme-hoaikane .btn:hover, html body.theme-hoaikane .btn.btn--cta:hove
 html body.theme-hukilau .btn { border-color: var(--sumi); color: var(--sumi); background: transparent; }
 html body.theme-hukilau .btn:hover { background: var(--fire); border-color: var(--fire); color: #fff; }
 
-/* 切り替え（年間スケジュールの年・記事の絞り込み）：印なしの四角、選んでいるものは左に縦線と太字 */
-html body .year-tab,
-html body #scheduleApp .year-tab,
+/* 切り替え（記事の絞り込み）：印なしの四角、選んでいるものは左に縦線と太字 */
 html body .news-filter-btn {
   border-radius: 0;
   border: 1px solid #d4d4d4;
@@ -262,11 +254,7 @@ html body .news-filter-btn {
   color: #333;
   padding: 8px 18px 8px 14px;
 }
-html body .year-tab:hover,
-html body #scheduleApp .year-tab:hover,
 html body .news-filter-btn:hover { background: #fafafa; border-left-color: #888; color: #111; }
-html body .year-tab[aria-pressed="true"],
-html body #scheduleApp .year-tab[aria-pressed="true"],
 html body .news-filter-btn.is-active {
   background: #fff;
   color: #111;

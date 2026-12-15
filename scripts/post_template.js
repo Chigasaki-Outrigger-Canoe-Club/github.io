@@ -137,7 +137,6 @@ ${images.map(u => `          <li><img src="${escapeHtml(u)}" alt="" loading="laz
             <li><a href="../../sites/kids.html">COCC KIDS</a></li>
             <li class="has-sub"><a href="../../sites/events.html">大会・イベント</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="大会・イベントの中を開く"></button>
               <ul class="sub-menu">
-                <li><a href="../../sites/events.html#event-schedule">年間スケジュール</a></li>
                 <li><a href="../../sites/oshima.html">大島クロッシング</a></li>
                 <li><a href="../../sites/hukilau.html">Hukilau Challenge</a></li>
                 <li><a href="../../sites/hoaikane.html">Women's Ho'aikane</a></li>

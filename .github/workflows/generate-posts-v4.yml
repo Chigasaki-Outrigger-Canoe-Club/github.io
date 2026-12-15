@@ -54,12 +54,6 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: node scripts/update_index.js
 
-      - name: Update schedule (data/schedule.js)
-        env:
-          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-        run: node scripts/update_schedule.js
-
       - name: Update galleries (images/sites/各ページ/gallery/)
         run: node scripts/update_gallery.js
 
@@ -76,9 +70,9 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add -A html/posts html/sites data/schedule.js
+          git add -A html/posts html/sites
           for d in images/posts images/sites html/archive; do if [ -e "$d" ]; then git add -A "$d"; fi; done
-          git commit -m "Update posts, pages and schedule from the spreadsheet" || echo "No changes"
+          git commit -m "Update posts and pages from the spreadsheet" || echo "No changes"
 
       - name: Push changes
         run: |
