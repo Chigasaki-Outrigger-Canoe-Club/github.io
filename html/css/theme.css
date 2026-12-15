@@ -270,6 +270,7 @@ html body .news-filter-btn.is-active {
 
 /* トップの JOIN US：「体験の流れを見る」の下に LINE公式アカウントへの案内 */
 .contact-overlay .about-link--line { display: table; margin-top: 18px; }
+.contact-overlay .about-link--line + .about-link--line { margin-top: 10px; }
 
 /* =========================================================
    2026-12-01 「人が作ったような」見直し
