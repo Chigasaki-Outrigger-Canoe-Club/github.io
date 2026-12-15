@@ -8,7 +8,7 @@
 //   html/posts/2026/xxx.html        → /posts/2026/xxx
 //   html/archive/2027/hukilau.html  → /archive/2027/hukilau
 //   html/css/・html/js/             → /css/・/js/
-//   images/・data/・site.webmanifest → そのまま
+//   images/・site.webmanifest → そのまま
 // ファイルを移したうえで、中のリンク・画像の場所を新しい場所に書き直す。
 // docs/・scripts/ などは公開しない。
 //
@@ -36,7 +36,6 @@ function toPublic(src) {
     ["html/css/", "css/"],
     ["html/js/", "js/"],
     ["images/", "images/"],
-    ["data/", "data/"],
   ];
   for (const [from, to] of rules) if (src.startsWith(from)) return to + src.slice(from.length);
   if (src === "site.webmanifest") return src;
@@ -139,7 +138,7 @@ function write(pub, data) {
 
 function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
-  const files = [...walk("html"), ...walk("images"), ...walk("data"), "site.webmanifest"];
+  const files = [...walk("html"), ...walk("images"), "site.webmanifest"];
   let pages = 0;
   for (const src of files) {
     const pub = toPublic(src);

@@ -25,7 +25,6 @@ github.io/
 │   ├─ sites/                 サイトの写真（人が入れる）。下を参照
 │   └─ posts/                 ★年ごと：記事の写真（自動で作る）
 │
-├─ data/                      年間スケジュールのデータ（自動で作る）
 ├─ scripts/                   自動で動くプログラム（build_site.js が公開用の形に組み立てる）
 ├─ docs/                      手順書（このファイルもここ）
 └─ .github/workflows/         GitHub のボタン・自動処理
@@ -98,7 +97,6 @@ html/archive/2027/en/hukilau.html
 |---|---|---|
 | `html/posts/`、`images/posts/` | 記事と写真 | articles シート＋Google Doc |
 | `html/sites/` の記事カード（トップの NEWS、news.html など） | カードの一覧 | articles シート |
-| `data/schedule.js` | 年間スケジュール | schedule シート |
 | 各ページの `data-cms` の付いた文章 | ページの文章 | 基本情報・FAQ・content シート |
 | 大会ページのギャラリー | 写真の一覧 | `images/sites/大会名/gallery/` |
 | `html/archive/` の保存版の固定と、一覧 | 保存版 | 「大会・イベントのページを保存」ボタン |
