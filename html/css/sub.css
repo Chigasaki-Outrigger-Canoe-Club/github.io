@@ -1577,3 +1577,5 @@ html body .page-hero--logo { align-items: flex-end; }   /* Ho'aikane：文字は
 .line-qa .section-inner { border-top: 1px solid rgba(18, 32, 63, 0.12); padding-top: 40px; }
 .line-qa .line-qa-title { font-size: 1.15rem; margin: 0 0 12px; letter-spacing: 0.04em; }
 .line-qa .btn { margin: 8px 0 4px; }
+.line-qa .line-qa-sub { margin-top: 32px; }   /* 公式アカウントとオープンチャットの間をあける */
+.line-qa .line-qa-note { font-size: 13px; opacity: 0.75; }
