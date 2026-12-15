@@ -29,6 +29,7 @@ GitHub のリポジトリ → Settings → Pages → 「Build and deployment」�
 - XServerドメインの「DNSレコード設定」に入れてあるもの（消さない）：
   - A（ホスト名なし）：185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153
   - CNAME（www）：chigasaki-outrigger-canoe-club.github.io
+  - TXT（ホスト名なし）：google-site-verification=…（Google Search Console の持ち主の確認。消すと Search Console が使えなくなる）
 - GitHub → Settings → Pages → Custom domain に `cocc-chigasaki.com`、「Enforce HTTPS」にチェック。
 - 公開のたびに `sitemap.xml`（全ページの一覧）と `robots.txt` を自動で作る。Google Search Console（井野口さんのアカウント）に sitemap.xml を登録してある。
 
