@@ -342,3 +342,18 @@ html body .news-more::after { content: none; display: none; }
 html body .news-more { font-size: 14px; letter-spacing: 0.08em; }
 html body .about-link:hover,
 html body .news-more:hover { opacity: 1; color: var(--ink, #12203f); text-decoration-color: transparent; }
+
+/* スマホ：記事の絞り込みは、枠なしの文字を「／」で区切って 2 行に（2026-12-16） */
+@media (max-width: 600px) {
+  html body .news-filter { gap: 6px 0; }
+  html body .news-filter-btn,
+  html body .news-filter-btn:hover,
+  html body .news-filter-btn.is-active { border: 0; background: none; padding: 4px 0; font-size: 12.5px; letter-spacing: 0; }
+  html body .news-filter-btn { color: #666; font-weight: 400; }
+  html body .news-filter-btn::after { content: "／"; display: inline-block; margin: 0 4px; color: #bbb; font-weight: 400; text-decoration: none; }
+  html body .news-filter-btn:has(+ .news-filter-sep)::after,
+  html body .news-filter-btn:last-child::after { content: none; }
+  html body .news-filter-btn.is-active { color: #111; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+  html body .news-filter-sep { flex-basis: 100%; width: auto; height: 0; margin: 0; background: none; }
+}
+@media (max-width: 600px) { html body .news-filter .sp-hide { display: none; } }   /* スマホでは「Hukilau」と短く */
