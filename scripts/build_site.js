@@ -100,7 +100,10 @@ function rewriteHtml(text, srcFile, pubFile) {
       ` srcset="${v.split(",").map(s => s.trim().replace(/^\S+/, u => fix(u))).join(", ")}"`)
     .replace(/url\((['"]?)([^'")]+)\1\)/g, (all, q, u) => `url(${q}${fix(u)}${q})`)
     .replace(/this\.src='([^']+)'/g, (all, u) => `this.src='${fix(u)}'`)
-    .replace(new RegExp(escapeRe(SOURCE_URL) + "[^\"'\\s<>)]*", "g"), u => fix(u));
+    .replace(new RegExp(escapeRe(SOURCE_URL) + "[^\"'\\s<>)]*", "g"), u => fix(u))
+    // 検索エンジンに「このページの正式な住所」を伝える（og:url と同じ）
+    .replace(/(\n([ \t]*)<meta property="og:url" content="([^"]*)">)/, (all, line, sp, u) =>
+      `${line}\n${sp}<link rel="canonical" href="${u}">`);
 }
 
 function rewriteCss(text, srcFile, pubFile) {

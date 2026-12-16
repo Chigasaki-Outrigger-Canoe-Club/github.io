@@ -8,8 +8,45 @@
   <!-- アイコン（ブラウザのタブ・ホーム画面に追加したとき） -->
   <link rel="icon" href="../../images/sites/COMMON/icons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../images/sites/COMMON/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../images/sites/COMMON/icons/icon-192.png">
   <link rel="apple-touch-icon" href="../../images/sites/COMMON/icons/apple-touch-icon.png">
   <link rel="manifest" href="../../site.webmanifest">
+  <!-- 検索結果に出すサイト名・ロゴ・住所（Google 向け。画面には出ない） -->
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "茅ヶ崎アウトリガーカヌークラブ",
+        "alternateName": [
+          "COCC",
+          "Chigasaki Outrigger Canoe Club"
+        ],
+        "url": "https://cocc-chigasaki.com/"
+      },
+      {
+        "@type": "SportsClub",
+        "name": "茅ヶ崎アウトリガーカヌークラブ",
+        "alternateName": "COCC",
+        "url": "https://cocc-chigasaki.com/",
+        "logo": "https://cocc-chigasaki.com/images/sites/COMMON/icons/icon-512.png",
+        "sport": "アウトリガーカヌー",
+        "address": {
+          "@type": "PostalAddress",
+          "postalCode": "253-0054",
+          "addressRegion": "神奈川県",
+          "addressLocality": "茅ヶ崎市",
+          "streetAddress": "東海岸南6丁目4-31",
+          "addressCountry": "JP"
+        },
+        "sameAs": [
+          "https://www.instagram.com/cocc_chigasaki/"
+        ]
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#fbf8f2">
   <!-- SNS や LINE で共有したときに出る情報（OGP） -->
   <meta property="og:type" content="website">
