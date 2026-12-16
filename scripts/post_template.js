@@ -133,7 +133,11 @@ ${images.map(u => `          <li><img src="${escapeHtml(u)}" alt="" loading="laz
               </ul>
             </li>
             <li><a href="../../sites/safety.html">安全管理</a></li>
-            <li><a href="../../sites/kids.html">COCC KIDS</a></li>
+            <li class="has-sub"><a href="../../sites/kids.html">COCC KIDS</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="COCC KIDSの中を開く"></button>
+              <ul class="sub-menu">
+                <li><a href="../../sites/kids.html#kids-parents">保護者向け案内</a></li>
+              </ul>
+            </li>
             <li class="has-sub"><a href="../../sites/events.html">大会・イベント</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="大会・イベントの中を開く"></button>
               <ul class="sub-menu">
                 <li><a href="../../sites/oshima.html">大島クロッシング</a></li>

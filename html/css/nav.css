@@ -242,7 +242,7 @@
   /* 一番上の「トップページ」（番号の項目より小さく） */
   .global-nav .nav-top {
     display: block;
-    width: min(1180px, 100%);
+    width: min(1040px, 100%);
     padding: clamp(96px, 14vh, 140px) clamp(32px, 6vw, 96px) 0;
     font-family: var(--mincho, serif);
     font-size: 18px;
@@ -290,7 +290,7 @@
     padding: 0;
     border: 0;
     font-family: var(--mincho, serif);
-    font-size: clamp(24px, 2.5vw, 36px);
+    font-size: clamp(20px, 1.8vw, 26px);   /* 2026-12-16 小さく（参考：熱海 山翫） */
     font-weight: 500;
     letter-spacing: 0.08em;
     line-height: 1.4;
@@ -306,7 +306,7 @@
     display: block;
     margin-bottom: 6px;
     font-family: var(--gothic, sans-serif);   /* 番号はサイトの本文と同じ書体 */
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.12em;
     color: var(--sun, #cf3a31);
@@ -330,10 +330,10 @@
   .global-nav .sub-menu li a {
     padding: 2px 0;
     font-family: var(--gothic, sans-serif);
-    font-size: 13px;
+    font-size: 15px;   /* 2026-12-16 大きい項目との差を小さく */
     letter-spacing: 0.06em;
     color: var(--ink, #12203f);
-    opacity: 0.75;
+    opacity: 0.8;
   }
   .global-nav .sub-menu li a:hover { opacity: 1; }
 
