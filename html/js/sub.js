@@ -537,7 +537,7 @@ document.addEventListener('keydown', e => {
   });
 })();
 
-// 会員案内：「ギャラリーを見る」を押すと、写真を全画面で縦に流して見せる（2026-12-16）
+// 会員案内：「ギャラリー」を押すと、写真を全画面で縦に流して見せる（2026-12-16）
 // 写真は images/sites/MEMBERSHIP/gallery/regular・comp・kids/ に入れる（scripts/update_gallery.js が並べる）
 (function () {
   var buttons = document.querySelectorAll('[data-reel-open]');

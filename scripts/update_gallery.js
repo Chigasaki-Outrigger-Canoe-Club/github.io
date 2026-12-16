@@ -4,7 +4,7 @@
 // images/sites/HUKILAU/gallery/   → html/sites/hukilau.html
 // images/sites/HOAIKANE/gallery/  → html/sites/hoaikane.html
 // images/sites/MEMBERSHIP/gallery/regular・comp・kids/ → html/sites/membership.html
-//   （会費の表の「ギャラリーを見る」を押すと、全画面で縦に流れる写真として出る）
+//   （会費の表の「ギャラリー」を押すと、全画面で縦に流れる写真として出る）
 // JPG・PNG を入れたときは、自動で WebP（横 1600px まで）に変えて、元のファイルは消す
 //
 // フォルダに写真（.jpg .jpeg .png .webp）を入れると、ファイル名の順に並ぶ。
@@ -52,7 +52,7 @@ function galleryHtml(page, lang) {
   return `        <ul class="gallery-grid">\n${items.join("\n")}\n        </ul>`;
 }
 
-// 会員案内：クラスごとの写真（画面には出さず、「ギャラリーを見る」で開く）
+// 会員案内：クラスごとの写真（画面には出さず、「ギャラリー」で開く）
 const REELS = ["regular", "comp", "kids"];
 const reelDir = name => path.join(ROOT, "images", "sites", "MEMBERSHIP", "gallery", name);
 
