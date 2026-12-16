@@ -1581,3 +1581,23 @@ html body .page-hero--logo { align-items: flex-end; }   /* Ho'aikane：文字は
 .line-qa .btn { margin: 8px 0 4px; }
 .line-qa .line-qa-sub { margin-top: 32px; }   /* 公式アカウントとオープンチャットの間をあける */
 .line-qa .line-qa-note { font-size: 13px; opacity: 0.75; }
+
+/* ---------- 会員案内：会費の表とギャラリー（2026-12-16） ---------- */
+.fee-entry { font-weight: 500; }
+.section-inner .fee-table { width: 100%; min-width: 0; table-layout: auto; }
+.fee-table th:first-child { width: 68%; white-space: normal; }
+.fee-table td { vertical-align: top; }
+.fee-table .fee-desc { display: block; margin-top: 8px; font-weight: 400; font-size: 14px; line-height: 1.8; }
+.reel-open { display: table; margin-top: 10px; padding: 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: inherit; font: inherit; font-size: 14px; font-weight: 400; cursor: pointer; }
+.reel-open::before { content: "› "; }
+
+/* 写真を全画面で縦に流して見せる（Instagram のリールのように） */
+body.reel-lock { overflow: hidden; }
+.reel-viewer { position: fixed; inset: 0; z-index: 10000; background: #000; }
+.reel-viewer[hidden] { display: none; }
+.reel-track { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; }
+.reel-slide { height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; scroll-snap-align: start; padding: 56px 12px; box-sizing: border-box; }
+.reel-slide img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.reel-empty { color: #fff; opacity: 0.8; }
+.reel-title { position: absolute; top: 16px; left: 20px; margin: 0; color: #fff; font-size: 15px; letter-spacing: 0.06em; z-index: 1; }
+.reel-close { position: absolute; top: 8px; right: 12px; z-index: 1; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }

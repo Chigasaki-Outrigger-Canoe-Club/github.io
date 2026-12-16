@@ -536,3 +536,62 @@ document.addEventListener('keydown', e => {
     el.textContent = el.textContent.replace(/©\s?\d{4}/, '©' + y);
   });
 })();
+
+// 会員案内：「ギャラリーを見る」を押すと、写真を全画面で縦に流して見せる（2026-12-16）
+// 写真は images/sites/MEMBERSHIP/gallery/regular・comp・kids/ に入れる（scripts/update_gallery.js が並べる）
+(function () {
+  var buttons = document.querySelectorAll('[data-reel-open]');
+  if (!buttons.length) return;
+  var en = document.documentElement.lang === 'en';
+
+  var viewer = document.createElement('div');
+  viewer.className = 'reel-viewer';
+  viewer.hidden = true;
+  viewer.setAttribute('role', 'dialog');
+  viewer.setAttribute('aria-modal', 'true');
+  viewer.innerHTML =
+    '<p class="reel-title"></p>' +
+    '<button type="button" class="reel-close" aria-label="' + (en ? 'Close' : '閉じる') + '">×</button>' +
+    '<div class="reel-track"></div>';
+  document.body.appendChild(viewer);
+  var title = viewer.querySelector('.reel-title');
+  var track = viewer.querySelector('.reel-track');
+  var closeBtn = viewer.querySelector('.reel-close');
+  var lastButton = null;
+
+  function open(btn) {
+    var name = btn.getAttribute('data-reel-open');
+    var box = document.querySelector('.reel-photos[data-reel="' + name + '"]');
+    var label = btn.closest('th') && btn.closest('th').querySelector('[data-cms]');
+    title.textContent = label ? label.childNodes[0].textContent.trim() : '';
+    track.innerHTML = '';
+    var imgs = box ? box.querySelectorAll('img') : [];
+    if (!imgs.length) {
+      track.innerHTML = '<div class="reel-slide"><p class="reel-empty">' + (en ? 'Photos coming soon.' : '写真は準備中です。') + '</p></div>';
+    }
+    imgs.forEach(function (src) {
+      var slide = document.createElement('div');
+      slide.className = 'reel-slide';
+      var img = document.createElement('img');
+      img.src = src.getAttribute('data-src');
+      img.alt = '';
+      img.loading = 'lazy';
+      slide.appendChild(img);
+      track.appendChild(slide);
+    });
+    lastButton = btn;
+    viewer.hidden = false;
+    document.body.classList.add('reel-lock');
+    track.scrollTop = 0;
+    closeBtn.focus();
+  }
+  function close() {
+    viewer.hidden = true;
+    document.body.classList.remove('reel-lock');
+    if (lastButton) lastButton.focus();
+  }
+
+  buttons.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !viewer.hidden) close(); });
+})();

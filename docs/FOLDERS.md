@@ -54,6 +54,7 @@ github.io/
 | `TOP/` | トップページ（`html/sites/index.html`）。一番上の動画は `hero.mp4`（PC。1920×1080・60fps の元の画質のまま、音を外しただけ。約29MB）・`hero_sp.mp4`（縦向きのスマホ用。真ん中を 4:3（960×720・30fps）に切り出して軽くした版。約5MB。スマホでは横幅いっぱい・4:3 の形で表示）・`hero_poster.webp`（読み込み中に出す最初の 1 枚）。動画を替えるときは同じ名前で置き換える（16:9、音なし。PC 用は 100MB 未満なら置ける。スマホ用は 5MB 前後が目安） |
 | `ABOUT/` `FOR_BEGINNERS/` `MEMBERSHIP/` `SAFETY/` `KIDS/` `EVENTS/` `CONTACT/` `FAQ/` `NEWS/` | それぞれのページ（使う写真があるときだけフォルダがある） |
 | `OSHIMA/` `HUKILAU/` `HOAIKANE/` | 大会のページ。中の `gallery/` に写真を入れると「ギャラリー」に並ぶ（ファイル名の順。01_ 02_ … で決める） |
+| `MEMBERSHIP/gallery/regular/` `comp/` `kids/` | 会員案内・会費の「ギャラリーを見る」で、全画面で縦に流れる写真（クラスごと。ファイル名の順。JPG・PNG は公開時に自動で WebP になる） |
 
 - 写真は **WebP** で置く。ギャラリーだけは JPG・PNG を入れても、「サイトに反映する」で自動で WebP（横 1600px まで）に変わる。
 - ほかのフォルダに JPG・PNG を足すときは、WebP に変えてから入れる（Google の Squoosh など）。横幅の目安：PC の大きな写真 1920px、スマホ 1080px、そのほか 1600px。
@@ -99,4 +100,5 @@ html/archive/2027/en/hukilau.html
 | `html/sites/` の記事カード（トップの NEWS、news.html など） | カードの一覧 | articles シート |
 | 各ページの `data-cms` の付いた文章 | ページの文章 | 基本情報・FAQ・content シート |
 | 大会ページのギャラリー | 写真の一覧 | `images/sites/大会名/gallery/` |
+| 会員案内のクラスごとの写真 | 「ギャラリーを見る」で開く | `images/sites/MEMBERSHIP/gallery/regular・comp・kids/` |
 | `html/archive/` の保存版の固定と、一覧 | 保存版 | 「大会・イベントのページを保存」ボタン |

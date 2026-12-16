@@ -3,6 +3,8 @@
 // images/sites/OSHIMA/gallery/    → html/sites/oshima.html（英語版も）
 // images/sites/HUKILAU/gallery/   → html/sites/hukilau.html
 // images/sites/HOAIKANE/gallery/  → html/sites/hoaikane.html
+// images/sites/MEMBERSHIP/gallery/regular・comp・kids/ → html/sites/membership.html
+//   （会費の表の「ギャラリーを見る」を押すと、全画面で縦に流れる写真として出る）
 // JPG・PNG を入れたときは、自動で WebP（横 1600px まで）に変えて、元のファイルは消す
 //
 // フォルダに写真（.jpg .jpeg .png .webp）を入れると、ファイル名の順に並ぶ。
@@ -50,7 +52,46 @@ function galleryHtml(page, lang) {
   return `        <ul class="gallery-grid">\n${items.join("\n")}\n        </ul>`;
 }
 
+// 会員案内：クラスごとの写真（画面には出さず、「ギャラリーを見る」で開く）
+const REELS = ["regular", "comp", "kids"];
+const reelDir = name => path.join(ROOT, "images", "sites", "MEMBERSHIP", "gallery", name);
+
+async function reelToWebp() {
+  const sharp = require("sharp");
+  for (const name of REELS) {
+    const dir = reelDir(name);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter(f => /\.(jpe?g|png)$/i.test(f))) {
+      const src = path.join(dir, f);
+      const dst = path.join(dir, f.replace(/\.[^.]+$/, ".webp"));
+      await sharp(src, { failOn: "none" }).rotate().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toFile(dst);
+      fs.unlinkSync(src);
+      console.log(`WebP にしました：${path.relative(ROOT, dst)}`);
+    }
+  }
+}
+
+function reelHtml(lang) {
+  const prefix = lang === "en" ? "../../../" : "../../";
+  return REELS.map(name => {
+    const dir = reelDir(name);
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => IMAGE.test(f)).sort() : [];
+    const imgs = files.map(f => `<img data-src="${esc(prefix + encodeURI(`images/sites/MEMBERSHIP/gallery/${name}/${f}`))}" alt="">`).join("");
+    return `        <div class="reel-photos" data-reel="${name}" hidden>${imgs}</div>`;
+  }).join("\n");
+}
+
 async function main() {
+  try { await reelToWebp(); } catch (e) { console.log(`WebP にできませんでした（membership）：${e.message}`); }
+  for (const lang of ["ja", "en"]) {
+    const file = path.join(ROOT, "html", "sites", lang === "en" ? "en" : "", "membership.html");
+    if (!fs.existsSync(file)) continue;
+    const before = fs.readFileSync(file, "utf-8");
+    const after = before.replace(
+      /([ \t]*<!-- GALLERY:START membership[^>]*-->\n)[\s\S]*?([ \t]*<!-- GALLERY:END -->)/,
+      (m, a, b) => `${a}${reelHtml(lang)}\n${b}`);
+    if (after !== before) { fs.writeFileSync(file, after, "utf-8"); console.log(`ギャラリーを更新：${path.relative(ROOT, file)}`); }
+  }
   for (const page of PAGES) {
     try { await toWebp(page); } catch (e) { console.log(`WebP にできませんでした（${page}）：${e.message}`); }
     for (const lang of ["ja", "en"]) {
