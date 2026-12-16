@@ -95,18 +95,22 @@
     <section id="fee" class="page-section">
       <div class="section-inner">
         <h2 data-cms="membership.fee.02" class="section-title">Fees</h2>
+        <p data-cms="membership.fee.entry" class="fee-entry">Joining fee 0 yen　/　Annual fee 6,500 yen</p>
         <div class="table-wrap">
-          <table class="info-table no-head">
-            <thead><tr><th data-cms="membership.fee.04">Category</th><th data-cms="membership.fee.05">Amount</th><th data-cms="membership.fee.06">Details</th></tr></thead>
+          <table class="info-table fee-table">
+            <thead><tr><th data-cms="membership.fee.04">Class</th><th data-cms="membership.fee.05">Per month</th></tr></thead>
             <tbody>
-              <tr><th data-cms="membership.fee.07">Joining fee</th><td data-cms="membership.fee.08">0 yen</td><td data-cms="membership.fee.09">—</td></tr>
-              <tr><th data-cms="membership.fee.10">Annual fee</th><td data-cms="membership.fee.11">6,500 yen</td><td data-cms="membership.fee.12">—</td></tr>
-              <tr><th data-cms="membership.fee.reg-h">Regular Member<br><small>(including junior high and high school students)</small></th><td data-cms="membership.fee.reg">5,500 yen / month</td><td data-cms="membership.fee.reg-d">A sea fitness class that brings together people of every age, gender and experience level, with all kinds of goals: staying healthy, getting more exercise, relaxing and more.<br>This is the core activity of our club.</td></tr>
-              <tr><th data-cms="membership.fee.comp-h">COMP Member</th><td data-cms="membership.fee.comp">6,500 yen / month</td><td data-cms="membership.fee.comp-d">A class for those who enjoy taking part in races in Japan and abroad.<br>You will build the skills you need through our activities.<br>It's a pretty tough class!<br>Members of the Regular class can also cross over.</td></tr>
-              <tr><th data-cms="membership.fee.13">KIDS (elementary to junior high school)</th><td data-cms="membership.fee.14">Please see the <a href="kids.html#kids-fee"><u>COCC KIDS page</u></a></td><td>—</td></tr>
+              <tr><th><span data-cms="membership.fee.reg-h">Regular Member<br><small>(including junior high and high school students)</small></span><span class="fee-desc" data-cms="membership.fee.reg-d">A sea fitness class that brings together people of every age, gender and experience level, with all kinds of goals: staying healthy, getting more exercise, relaxing and more.<br>This is the core activity of our club.</span><button type="button" class="reel-open" data-reel-open="regular">View gallery</button></th><td data-cms="membership.fee.reg">5,500 yen</td></tr>
+              <tr><th><span data-cms="membership.fee.comp-h">COMP Member</span><span class="fee-desc" data-cms="membership.fee.comp-d">A class for those who enjoy taking part in races in Japan and abroad.<br>You will build the skills you need through our activities.<br>It's a pretty tough class!<br>Members of the Regular class can also cross over.</span><button type="button" class="reel-open" data-reel-open="comp">View gallery</button></th><td data-cms="membership.fee.comp">6,500 yen</td></tr>
+              <tr><th><span data-cms="membership.fee.13">KIDS (elementary to junior high school)</span><button type="button" class="reel-open" data-reel-open="kids">View gallery</button></th><td data-cms="membership.fee.14">Please see the <a href="kids.html#kids-fee"><u>COCC KIDS page</u></a></td></tr>
             </tbody>
           </table>
         </div>
+        <!-- GALLERY:START membership 写真は images/sites/MEMBERSHIP/gallery/regular・comp・kids/ に入れると自動で並ぶ -->
+        <div class="reel-photos" data-reel="regular" hidden></div>
+        <div class="reel-photos" data-reel="comp" hidden></div>
+        <div class="reel-photos" data-reel="kids" hidden></div>
+        <!-- GALLERY:END -->
         <ul class="plain">
           <li data-cms="membership.fee.15">Fees include use of club canoes and club facilities such as the clubhouse. Please check storage fees for your own canoe after joining.</li>
           <li data-cms="membership.fee.16">All activities are done at your own risk. Our NPO carries liability and other insurance as needed, but it does not cover individual problems arising from regular activities, and accident insurance is not included in the activity fee. We recommend that members take out their own personal sports accident insurance.</li>
