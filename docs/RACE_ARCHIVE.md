@@ -2,6 +2,8 @@
 
 対象：大島クロッシング（`oshima.html`）、Hukilau Challenge（`hukilau.html`）、Ho'aikane（`hoaikane.html`）
 
+※ 大島クロッシングのページには「これまでの開催」の欄がない（2026/12 に削除）。保存版を作っても一覧には並ばない。
+
 ## 考え方
 
 - `hukilau.html` などは、いつも「次の開催」のページとして使い続ける。
