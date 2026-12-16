@@ -21,7 +21,7 @@
 
 /* ---------- 地の色と本文の書体 ---------- */
 html, body { background: var(--paper); color: var(--ink); font-family: var(--gothic); }
-.news-section, .divider-section, .last-message, .post { background: var(--paper); }
+.news-section, .divider-section, .post { background: var(--paper); }
 
 /* ---------- 英字の見出し：太い競技風の書体から、細身のセリフ体へ ---------- */
 .logo-text-pc, .logo-text-mobile, .about-label, .contact-label, .news-label, .footer-title,
@@ -45,11 +45,10 @@ html, body { background: var(--paper); color: var(--ink); font-family: var(--got
 .stat-num { font-family: var(--gothic); font-weight: 500; }
 
 /* ---------- 日本語の見出し：明朝で静かに ---------- */
-.hero-title, .section-title, .page-hero-title, .post-title, .last-quote, .about-text, .contact-text {
+.hero-title, .section-title, .page-hero-title, .post-title, .about-text, .contact-text {
   font-family: var(--mincho);
   font-weight: 500;
 }
-.last-quote { color: var(--ink); }
 
 /* ---------- 差し色：見出しの下線、リンク、日付 ---------- */
 .section-title::after { background: var(--sun); }
@@ -111,9 +110,8 @@ html, body { background: var(--paper); color: var(--ink); font-family: var(--got
 
 /* ---------- 余白をそろえる（2026-10-19）：トップの NEWS と最後の言葉も、サブページと同じ 80px（スマホ 56px） ---------- */
 .news-section { padding-top: 80px; padding-bottom: 80px; }
-.last-message { padding-top: 80px; padding-bottom: 80px; }
 @media (max-width: 768px) {
-  .news-section, .last-message { padding-top: 56px; padding-bottom: 56px; }
+  .news-section { padding-top: 56px; padding-bottom: 56px; }
 }
 
 /* ---------- キーボードで移動したとき、今いる場所に枠を出す（マウスで押したときは出ない） ---------- */

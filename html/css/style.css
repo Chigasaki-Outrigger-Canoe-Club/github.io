@@ -580,23 +580,6 @@ img { max-width: 100%; display: block; }
   }
 }
 
-/*****************/
-/* Lastメッセージ */
-/*****************/
-.last-message {
-  background: #fff;
-  padding: 60px 6%;
-  text-align: center;
-}
-
-.last-quote {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-size: clamp(15px, 3vw, 26px);
-  letter-spacing: 0.08em;
-  line-height: 1.9;
-  color: #000;
-  opacity: 0.85;
-}
 
 /**********/
 /* Footer */
