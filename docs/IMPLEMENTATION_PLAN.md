@@ -109,7 +109,8 @@
 - 書体は Google Fonts の Cormorant Garamond（英字の見出し）、Shippori Mincho（日本語の見出し）、Zen Kaku Gothic New（本文）。
 - 区切り線とフッターの線画は、水平線の上に烏帽子岩が立つ形（CSS に埋め込んだ SVG）。
 - 新しいページを作るときは、`<link rel="stylesheet" href="../css/theme.css">` を CSS の最後に足す。
-- テーマだけを外したいときは、各ページのこの 1 行を消す（または `theme.css` を空にする）と、以前の白・黒・Bebas Neue の見た目に戻る。
+- テーマだけを外したいときは、各ページのこの 1 行を消す（または `theme.css` を空にする）と、テーマの色やあしらいが外れる（書体の変数も theme.css にあるため、テーマを外すと端末の標準書体になる）。
+- 書体は `theme.css` の `:root`（日本語）と `html[lang="en"]`（英語）の変数 `--display` `--mincho` `--gothic` だけで決めている（2026-12-18 統一）。日本語：見出し Shippori Mincho／本文 Zen Kaku Gothic New。英語：見出し Cormorant Garamond／本文 EB Garamond。ほかの CSS に書体名を直接書かない。
 
 ## 海外レース挑戦記
 
@@ -124,7 +125,7 @@
 
 ## Ho'aikane のページの雰囲気
 
-- `hoaikane.html` は `<body class="theme-hoaikane">`。色（ロゴのピンク、濃いローズ、薄いピンクの地）と書体（英字の見出しは Fraunces）は、`sub.css` の末尾「Ho'aikane のページだけの雰囲気」で決めている。ほかのページには影響しない。
+- `hoaikane.html` は `<body class="theme-hoaikane">`。色（ロゴのピンク、濃いローズ、薄いピンクの地）と書体（2026-12-18 からサイト共通の英字書体）は、`sub.css` の末尾「Ho'aikane のページだけの雰囲気」で決めている。ほかのページには影響しない。
 - ロゴは `images/sites/HOAIKANE/hoaikane_logo.webp`（白い図柄だけを切り抜いた、背景が透明の画像）。
 - 大会・イベントのカードの画像は `images/sites/EVENTS/hoaikane_card.webp`（メダルの写真・ペンダントの写真・ロゴを 1 枚に組み合わせたもの）。写真を替えるときは作り直す。
 

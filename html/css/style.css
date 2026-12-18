@@ -7,7 +7,7 @@ html, body {
   margin: 0;
   padding: 0;
   font-size: 16px;
-  font-family: "Noto Sans JP", sans-serif;
+  font-family: var(--gothic);
   color: #000000;
   position: relative;
   background:#fff;
@@ -61,7 +61,7 @@ img { max-width: 100%; display: block; }
 }
 
 .logo-text-pc {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: 22px;          /* NAISH風の細めヘッダーに合う */
   letter-spacing: 0.08em;   /* Bebasは詰まりやすいので少し広げる */
   color: #ffffff;
@@ -86,7 +86,7 @@ img { max-width: 100%; display: block; }
   }
   .logo-text-mobile {
     display: inline-block;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display);
     font-size: 18px;
     letter-spacing: 0.06em;
     color: #ffffff;
@@ -228,7 +228,7 @@ img { max-width: 100%; display: block; }
 }
 
 .hero-title {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: 60px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -293,7 +293,7 @@ img { max-width: 100%; display: block; }
 }
 
 .about-label {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(36px, 7vw, 72px);
   letter-spacing: 0.08em;
   margin-bottom: 6px;
@@ -358,7 +358,7 @@ img { max-width: 100%; display: block; }
 }
 
 .contact-label {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(36px, 7vw, 72px);
   letter-spacing: 0.08em;
   margin-bottom: 12px;
@@ -400,7 +400,7 @@ img { max-width: 100%; display: block; }
 
 /* NEWS ラベル */
 .news-label {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(30px, 4.5vw, 42px);
   letter-spacing: 0.1em;
   line-height: 1;
@@ -600,7 +600,7 @@ img { max-width: 100%; display: block; }
 }
 
 .footer-title {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(20px, 3vw, 28px);
   letter-spacing: 0.08em;
   margin-bottom: 12px;
