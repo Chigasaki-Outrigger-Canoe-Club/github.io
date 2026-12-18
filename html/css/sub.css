@@ -27,7 +27,7 @@
 }
 .page-hero-copy { position: relative; color: #fff; }
 .page-hero-en {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(36px, 7vw, 72px);
   letter-spacing: 0.08em;
   line-height: 1;
@@ -35,7 +35,7 @@
 }
 /* ページの題：日本語版は日本語、英語版は英語の 1 行だけ（英字の題と同じ大きさ） */
 .page-hero-title {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: clamp(28px, 5.2vw, 56px);
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -95,7 +95,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
 .page-section:last-of-type { padding-bottom: 80px; }
 .section-inner { max-width: 1080px; margin: 0 auto; }
 .section-label {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(32px, 6vw, 56px);
   letter-spacing: 0.08em;
   line-height: 1.1;
@@ -103,7 +103,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
   color: #000;
 }
 .section-title {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: clamp(16px, 2.6vw, 22px);
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -177,7 +177,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
   content: counter(step, decimal-leading-zero);
   position: absolute;
   left: 0; top: 14px;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: 36px;
   letter-spacing: 0.04em;
   color: #6fa8ff;
@@ -280,7 +280,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
 .stat-grid li { padding: 24px 16px 20px 0; }
 .stat-num {
   display: block;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(36px, 6vw, 60px);
   letter-spacing: 0.04em;
   line-height: 1;
@@ -329,7 +329,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
 .race-card:hover::before { background: rgba(0,0,0,0.6); }
 .race-card > span { position: relative; }
 .race-card-en {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: clamp(30px, 5vw, 44px);
   letter-spacing: 0.08em;
   line-height: 1.05;
@@ -361,7 +361,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
 .page-hero--logo::before { display: none; }
 .page-hero-catch {
   margin: 18px 0 0;
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: clamp(14px, 2.2vw, 18px);
   letter-spacing: 0.1em;
 }
@@ -512,7 +512,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
 /* 上の「NEWS」：一覧へ戻る小さなリンク */
 .post-back { margin: 0 0 28px; }
 .post-back a {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--display);
   font-size: 18px;
   letter-spacing: 0.14em;
   color: rgba(0,0,0,0.55);
@@ -532,7 +532,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
   border-radius: 999px;
 }
 .post-title {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: clamp(24px, 4.4vw, 36px);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -598,7 +598,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
    ========================================================= */
 .message-body {
   max-width: 720px;
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: 17px;
   line-height: 2.2;
   letter-spacing: 0.06em;
@@ -609,7 +609,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
 .message-name {
   display: block;
   margin-top: 6px;
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: 22px;
   letter-spacing: 0.2em;
 }
@@ -648,7 +648,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
 /* 物語の文章：明朝でゆったり読ませる */
 .story { max-width: 760px; margin: 8px 0 40px; }
 .section-inner .story p {
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-size: 17px;
   line-height: 2.3;
   letter-spacing: 0.06em;
@@ -667,7 +667,7 @@ h1.page-hero-en { margin: 0; font-weight: inherit; }
   border-bottom: 1px solid rgba(0,0,0,0.12);
 }
 .record-year {
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-family: var(--display);
   font-size: 40px;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -723,11 +723,11 @@ body.theme-hoaikane .site-header:has(.global-nav.nav-open),
 body.theme-hoaikane .global-nav { background: rgba(27, 26, 34, 0.96); }
 body.theme-hoaikane .site-footer { background: var(--night); border-top: 3px solid var(--rose); }
 
-/* 英字の見出し：チラシの題字に近い、丸みのある太いセリフ体 */
+/* 英字の見出し：サイト共通の英字書体（2026-12-18 統一） */
 body.theme-hoaikane .section-label,
 body.theme-hoaikane .page-hero-en {
-  font-family: "Fraunces", "Cooper Black", Georgia, serif;
-  font-weight: 800;
+  font-family: var(--display);
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: none;
 }
@@ -791,7 +791,7 @@ body.theme-hukilau .page-hero-catch {
   margin-top: 22px;
   padding-left: 16px;
   border-left: 3px solid var(--fire);
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-weight: 600;
   font-size: clamp(18px, 3vw, 26px);
   letter-spacing: 0.18em;
@@ -812,13 +812,13 @@ body.theme-hukilau .page-hero-catch {
 }
 .next-race p { margin: 0; }
 .next-race-label {
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-family: var(--display);
   font-size: 15px;
   letter-spacing: 0.3em;
   color: #e8614f;
 }
 .next-race-date {
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--mincho);
   font-weight: 600;
   font-size: clamp(20px, 3.4vw, 30px);
   letter-spacing: 0.1em;
@@ -906,7 +906,7 @@ body.theme-hukilau .faq summary { font-weight: 700; letter-spacing: 0.08em; }
 
   .side-toc-label {
     margin: 0 0 14px;
-    font-family: var(--display, serif);
+    font-family: var(--display);
     font-size: 13px;
     letter-spacing: 0.32em;
     color: var(--sun, #cf3a31);
@@ -934,7 +934,7 @@ body.theme-hukilau .faq summary { font-weight: 700; letter-spacing: 0.08em; }
   .side-toc a {
     display: block;
     padding: 9px 0 9px 18px;
-    font-family: var(--gothic, sans-serif);
+    font-family: var(--gothic);
     font-size: 13px;
     line-height: 1.6;
     letter-spacing: 0.08em;
@@ -1099,7 +1099,7 @@ body.theme-hukilau .faq summary { font-weight: 700; letter-spacing: 0.08em; }
   padding-bottom: 18px;
 }
 html[lang="en"] .section-inner .section-title {
-  font-family: var(--display, serif);
+  font-family: var(--display);
   font-size: clamp(26px, 3.6vw, 36px);
   letter-spacing: 0.06em;
 }
@@ -1129,7 +1129,7 @@ html[lang="en"] .section-inner .section-title {
 /* リード文（Doc の「サブタイトル」） */
 .post-body .lead {
   margin: 0 0 2.2em;
-  font-family: var(--mincho, serif);
+  font-family: var(--mincho);
   font-size: clamp(17px, 2.2vw, 20px);
   line-height: 2;
   color: var(--ink, #12203f);
@@ -1200,7 +1200,7 @@ html[lang="en"] .section-inner .section-title {
 .page-pager-dir {
   display: block;
   margin-bottom: 8px;
-  font-family: var(--display, serif);
+  font-family: var(--display);
   font-size: 13px;
   letter-spacing: 0.24em;
   color: var(--sun, #cf3a31);
@@ -1209,7 +1209,7 @@ html[lang="en"] .section-inner .section-title {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--mincho, serif);
+  font-family: var(--mincho);
   font-size: clamp(16px, 2.2vw, 22px);
   letter-spacing: 0.08em;
 }
@@ -1223,7 +1223,7 @@ html[lang="en"] .section-inner .section-title {
 .page-pager-link--next .page-pager-name::after { content: "→"; }
 .page-pager-link--prev:hover .page-pager-name::before { transform: translateX(-5px); }
 .page-pager-link--next:hover .page-pager-name::after { transform: translateX(5px); }
-html[lang="en"] .page-pager-name { font-family: var(--display, serif); }
+html[lang="en"] .page-pager-name { font-family: var(--display); }
 @media (min-width: 1280px) {
   body.has-side-toc .page-pager { max-width: none; margin-left: var(--side-pad); margin-right: var(--side-pad); }
 }
@@ -1367,7 +1367,7 @@ html[lang="en"] .page-pager-name { font-family: var(--display, serif); }
   .page-toc.post-toc a::before {
     content: counter(toc, decimal-leading-zero);
     flex: none;
-    font-family: var(--gothic, sans-serif);   /* 番号は本文と同じ書体 */
+    font-family: var(--gothic);   /* 番号は本文と同じ書体 */
     font-weight: 500;
     font-size: 15px;
     letter-spacing: 0.08em;

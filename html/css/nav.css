@@ -184,7 +184,7 @@
     left: 50%;
     bottom: 1px;
     transform: translateX(-50%);
-    font-family: "Cormorant Garamond", "Times New Roman", serif;   /* ヘッダーの「CHIGASAKI OUTRIGGER CANOE CLUB」と同じ */
+    font-family: var(--display);   /* ヘッダーの「CHIGASAKI OUTRIGGER CANOE CLUB」と同じ */
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.2em;
@@ -244,7 +244,7 @@
     display: block;
     width: min(1040px, 100%);
     padding: clamp(96px, 14vh, 140px) clamp(32px, 6vw, 96px) 0;
-    font-family: var(--mincho, serif);
+    font-family: var(--mincho);
     font-size: 18px;
     letter-spacing: 0.1em;
     color: var(--ink, #12203f);
@@ -289,7 +289,7 @@
     display: block;
     padding: 0;
     border: 0;
-    font-family: var(--mincho, serif);
+    font-family: var(--mincho);
     font-size: clamp(20px, 1.8vw, 26px);   /* 2026-12-16 小さく（参考：熱海 山翫） */
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -299,13 +299,13 @@
     white-space: nowrap;
     transition: color 0.2s ease, transform 0.3s ease;
   }
-  html[lang="en"] .global-nav > ul > li > a { font-family: var(--display, serif); font-weight: 600; letter-spacing: 0.06em; }
+  html[lang="en"] .global-nav > ul > li > a { font-family: var(--display); font-weight: 600; letter-spacing: 0.06em; }
   .global-nav > ul > li > a::before {
     counter-increment: navno;
     content: counter(navno, decimal-leading-zero);
     display: block;
     margin-bottom: 6px;
-    font-family: var(--gothic, sans-serif);   /* 番号はサイトの本文と同じ書体 */
+    font-family: var(--gothic);   /* 番号はサイトの本文と同じ書体 */
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.12em;
@@ -329,7 +329,7 @@
   }
   .global-nav .sub-menu li a {
     padding: 2px 0;
-    font-family: var(--gothic, sans-serif);
+    font-family: var(--gothic);
     font-size: 15px;   /* 2026-12-16 大きい項目との差を小さく */
     letter-spacing: 0.06em;
     color: var(--ink, #12203f);
@@ -343,7 +343,7 @@
     position: fixed;
     right: clamp(32px, 6vw, 96px);
     bottom: 28px;
-    font-family: var(--display, serif);
+    font-family: var(--display);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.3em;
