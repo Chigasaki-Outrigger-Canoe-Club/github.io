@@ -538,7 +538,7 @@ document.addEventListener('keydown', e => {
 })();
 
 // 会員案内：「ギャラリー」を押すと、写真を全画面で縦に流して見せる（2026-12-16）
-// 写真は images/sites/MEMBERSHIP/gallery/regular・comp・kids/ に入れる（scripts/update_gallery.js が並べる）
+// 写真・動画（MP4）は images/sites/MEMBERSHIP/gallery/regular・comp・kids/ に入れる（scripts/update_gallery.js が並べる）
 (function () {
   var buttons = document.querySelectorAll('[data-reel-open]');
   if (!buttons.length) return;
@@ -559,24 +559,50 @@ document.addEventListener('keydown', e => {
   var closeBtn = viewer.querySelector('.reel-close');
   var lastButton = null;
 
+  // 動画は、画面に半分以上見えているときだけ再生する
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) v.src = v.getAttribute('data-src');
+        v.play().catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.5 });
+
   function open(btn) {
+    watcher.disconnect();
     var name = btn.getAttribute('data-reel-open');
     var box = document.querySelector('.reel-photos[data-reel="' + name + '"]');
     var label = btn.closest('th') && btn.closest('th').querySelector('[data-cms]');
     title.textContent = label ? label.childNodes[0].textContent.trim() : '';
     track.innerHTML = '';
-    var imgs = box ? box.querySelectorAll('img') : [];
+    var imgs = box ? box.querySelectorAll('img, video') : [];
     if (!imgs.length) {
       track.innerHTML = '<div class="reel-slide"><p class="reel-empty">' + (en ? 'Photos coming soon.' : '写真は準備中です。') + '</p></div>';
     }
     imgs.forEach(function (src) {
       var slide = document.createElement('div');
       slide.className = 'reel-slide';
-      var img = document.createElement('img');
-      img.src = src.getAttribute('data-src');
-      img.alt = '';
-      img.loading = 'lazy';
-      slide.appendChild(img);
+      if (src.tagName === 'VIDEO') {
+        // 動画：音なしでくり返し再生。画面に入ったときだけ読み込んで再生する
+        var video = document.createElement('video');
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'none';
+        video.setAttribute('data-src', src.getAttribute('data-src'));
+        slide.appendChild(video);
+        watcher.observe(video);
+      } else {
+        var img = document.createElement('img');
+        img.src = src.getAttribute('data-src');
+        img.alt = '';
+        img.loading = 'lazy';
+        slide.appendChild(img);
+      }
       track.appendChild(slide);
     });
     lastButton = btn;
@@ -586,6 +612,8 @@ document.addEventListener('keydown', e => {
     closeBtn.focus();
   }
   function close() {
+    watcher.disconnect();
+    track.querySelectorAll('video').forEach(function (v) { v.pause(); });
     viewer.hidden = true;
     document.body.classList.remove('reel-lock');
     if (lastButton) lastButton.focus();

@@ -75,8 +75,12 @@ function reelHtml(lang) {
   const prefix = lang === "en" ? "../../../" : "../../";
   return REELS.map(name => {
     const dir = reelDir(name);
-    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => IMAGE.test(f)).sort() : [];
-    const imgs = files.map(f => `<img data-src="${esc(prefix + encodeURI(`images/sites/MEMBERSHIP/gallery/${name}/${f}`))}" alt="">`).join("");
+    // 写真と動画（MP4）をファイル名の順に並べる。動画は音なし・自動再生で流す
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => IMAGE.test(f) || /\.mp4$/i.test(f)).sort() : [];
+    const imgs = files.map(f => {
+      const src = esc(prefix + encodeURI(`images/sites/MEMBERSHIP/gallery/${name}/${f}`));
+      return /\.mp4$/i.test(f) ? `<video data-src="${src}"></video>` : `<img data-src="${src}" alt="">`;
+    }).join("");
     return `        <div class="reel-photos" data-reel="${name}" hidden>${imgs}</div>`;
   }).join("\n");
 }
