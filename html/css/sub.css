@@ -1606,9 +1606,9 @@ body.reel-lock { overflow: hidden; }
 /* 大会ページ：年ごとのギャラリー（年・表紙1枚・「ギャラリー」を罫線で区切る。2026-12-25） */
 .section-inner .year-gallery { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .year-card { margin: 0; padding: 28px 0 32px; border-bottom: 1px solid var(--line); text-align: center; }
-.section-inner .year-gallery .year-card-year { margin: 0 0 16px; font-family: var(--display); font-size: 28px; letter-spacing: 0.1em; }
+.section-inner .year-gallery .year-card-year { margin: 0 0 18px; font-family: var(--mincho); font-size: 36px; font-weight: 500; letter-spacing: 0.08em; }   /* 数字はメニューと同じ書体 */
 .year-card img { cursor: pointer; display: block; width: 50%; margin: 0 auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
-.year-card .reel-open { margin: 16px auto 0; font-size: 17px; }
+.section-inner .year-card .reel-open { margin: 18px auto 0; font-size: 20px; }
 @media (max-width: 600px) {
   .year-card img { width: 80%; }
 }
