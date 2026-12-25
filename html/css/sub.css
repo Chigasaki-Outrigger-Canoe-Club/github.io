@@ -1602,3 +1602,11 @@ body.reel-lock { overflow: hidden; }
 .reel-empty { color: #fff; opacity: 0.8; }
 .reel-title { position: absolute; top: 16px; left: 20px; margin: 0; color: #fff; font-size: 15px; letter-spacing: 0.06em; z-index: 1; }
 .reel-close { position: absolute; top: 8px; right: 12px; z-index: 1; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+
+/* 大会ページ：年ごとのギャラリー（表紙1枚＋「2025 ギャラリー」ボタン。2026-12-25） */
+.section-inner .year-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.year-card { margin: 0; }
+.year-card img { cursor: pointer; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+@media (max-width: 600px) {
+  .section-inner .year-gallery { grid-template-columns: 1fr; gap: 28px; }
+}

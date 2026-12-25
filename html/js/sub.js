@@ -537,7 +537,7 @@ document.addEventListener('keydown', e => {
   });
 })();
 
-// 会員案内：「ギャラリー」を押すと、写真を全画面で縦に流して見せる（2026-12-16）
+// 会員案内・大会ページ：「ギャラリー」を押すと、写真を全画面で縦に流して見せる（2026-12-16、大会の年ごとのギャラリーは 2026-12-25）
 // 写真・動画（MP4）は images/sites/MEMBERSHIP/gallery/regular・comp・kids/ に入れる（scripts/update_gallery.js が並べる）
 (function () {
   var buttons = document.querySelectorAll('[data-reel-open]');
@@ -577,7 +577,7 @@ document.addEventListener('keydown', e => {
     var name = btn.getAttribute('data-reel-open');
     var box = document.querySelector('.reel-photos[data-reel="' + name + '"]');
     var label = btn.closest('th') && btn.closest('th').querySelector('[data-cms]');
-    title.textContent = label ? label.childNodes[0].textContent.trim() : '';
+    title.textContent = btn.getAttribute('data-reel-title') || (label ? label.childNodes[0].textContent.trim() : '');
     track.innerHTML = '';
     var imgs = box ? box.querySelectorAll('img, video') : [];
     if (!imgs.length) {
@@ -620,6 +620,11 @@ document.addEventListener('keydown', e => {
   }
 
   buttons.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  // 大会ページの年ごとのギャラリー：表紙の写真を押しても開く
+  document.querySelectorAll('.year-card img').forEach(function (img) {
+    var b = img.parentNode.querySelector('[data-reel-open]');
+    if (b) img.addEventListener('click', function () { open(b); });
+  });
   closeBtn.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !viewer.hidden) close(); });
 })();
