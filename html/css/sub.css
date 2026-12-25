@@ -1603,10 +1603,12 @@ body.reel-lock { overflow: hidden; }
 .reel-title { position: absolute; top: 16px; left: 20px; margin: 0; color: #fff; font-size: 15px; letter-spacing: 0.06em; z-index: 1; }
 .reel-close { position: absolute; top: 8px; right: 12px; z-index: 1; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
 
-/* 大会ページ：年ごとのギャラリー（表紙1枚＋「2025 ギャラリー」ボタン。2026-12-25） */
-.section-inner .year-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.year-card { margin: 0; }
-.year-card img { cursor: pointer; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+/* 大会ページ：年ごとのギャラリー（年・表紙1枚・「ギャラリー」を罫線で区切る。2026-12-25） */
+.section-inner .year-gallery { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.year-card { margin: 0; padding: 28px 0 32px; border-bottom: 1px solid var(--line); text-align: center; }
+.section-inner .year-gallery .year-card-year { margin: 0 0 16px; font-family: var(--display); font-size: 28px; letter-spacing: 0.1em; }
+.year-card img { cursor: pointer; display: block; width: 50%; margin: 0 auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.year-card .reel-open { margin: 16px auto 0; font-size: 17px; }
 @media (max-width: 600px) {
-  .section-inner .year-gallery { grid-template-columns: 1fr; gap: 28px; }
+  .year-card img { width: 80%; }
 }
