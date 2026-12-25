@@ -10,7 +10,7 @@
 // フォルダに写真（.jpg .jpeg .png .webp）を入れると、ファイル名の順に並ぶ。
 // 並べ方を決めたいときは、ファイル名の頭に 01_ 02_ … と番号を付ける。
 // 年ごとに分けたいときは gallery/2024/ のように年のフォルダを作る。
-//   → 年ごとに表紙（いちばん先の写真）と「2024 ギャラリー」ボタンが並び、押すと全画面で全部の写真が見られる。
+//   → 年ごとに「年・表紙（いちばん先の写真）・ギャラリー」が罫線で区切られて並び、押すと全画面で全部の写真が見られる。
 // <!-- GALLERY:START --> と <!-- GALLERY:END --> のあいだを、毎回作り直す。
 
 const fs = require("fs");
@@ -59,8 +59,9 @@ function yearGalleryHtml(page, lang) {
     const url = f => esc(prefix + encodeURI(`images/sites/${page.toUpperCase()}/gallery/${year}/${f}`));
     const id = `${page}-${year}`;
     // 表紙は、ファイル名の順でいちばん先の写真（01.webp など）
-    cards.push(`          <li class="year-card"><img src="${url(files[0])}" alt="${esc(`${name} ${year}`)}" loading="lazy">` +
-      `<button type="button" class="reel-open" data-reel-open="${id}" data-reel-title="${esc(`${name} ${year}`)}">${year} ${lang === "en" ? "Gallery" : "ギャラリー"}</button></li>`);
+    // 年 → 表紙 → 「ギャラリー」の順。年ごとに罫線で区切る
+    cards.push(`          <li class="year-card"><p class="year-card-year">${year}</p><img src="${url(files[0])}" alt="${esc(`${name} ${year}`)}" loading="lazy">` +
+      `<button type="button" class="reel-open" data-reel-open="${id}" data-reel-title="${esc(`${name} ${year}`)}">${lang === "en" ? "Gallery" : "ギャラリー"}</button></li>`);
     reels.push(`        <div class="reel-photos" data-reel="${id}" hidden>${files.map(f => `<img data-src="${url(f)}" alt="">`).join("")}</div>`);
   }
   return `        <ul class="year-gallery">\n${cards.join("\n")}\n        </ul>\n${reels.join("\n")}`;
