@@ -651,6 +651,8 @@ img { max-width: 100%; display: block; }
   transition: opacity 0.2s ease;
 }
 .footer-menu a:hover { opacity: 1; }
+/* 今開いているページ：グレーにして押せないようにする */
+.footer-menu a.is-current { opacity: 0.4; pointer-events: none; }
 
 /* Instagram・Facebook の右の白いアイコン（文字と同じ大きさ） */
 .footer-sns li a { display: inline-flex; align-items: center; gap: 8px; }

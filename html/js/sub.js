@@ -447,7 +447,7 @@ document.addEventListener('keydown', e => {
   nav.insertBefore(a, nav.firstChild);
 })();
 
-// フッター：ページの一覧（トップページ＋メニューの項目）と、Instagram・Facebook のアイコン
+// フッター：ページの一覧（トップページ＋メニューの項目。全ページ同じ並びで、今のページはグレー）と、Instagram・Facebook のアイコン
 // 一覧はメニューから作るので、メニューを変えればフッターも変わる
 (function () {
   const inner = document.querySelector('.site-footer .footer-inner');
@@ -455,8 +455,12 @@ document.addEventListener('keydown', e => {
   const en = (document.documentElement.lang || '').startsWith('en');
   const logo = document.querySelector('.site-header .logo-area a');
   const links = [];
-  if (logo) links.push({ href: logo.getAttribute('href'), text: en ? 'Top page' : 'トップページ' });
+  // どのページでも同じ並びにする（トップページはロゴにリンクがないので、自分自身を指す）
+  links.push({ href: logo ? logo.getAttribute('href') : './', text: en ? 'Top page' : 'トップページ' });
   document.querySelectorAll('#globalNav > ul > li > a').forEach(a => links.push({ href: a.getAttribute('href'), text: a.textContent.trim() }));
+  // 今開いているページはグレーにする（「…/kids」「…/kids.html」「…/」「…/index.html」を同じページとして扱う）
+  const norm = p => p.replace(/index\.html$/, '').replace(/\.html$/, '');
+  const here = norm(location.pathname);
   if (links.length > 1) {
     const box = document.createElement('nav');
     box.className = 'footer-menu';
@@ -468,6 +472,10 @@ document.addEventListener('keydown', e => {
       const a = document.createElement('a');
       a.href = o.href;
       a.textContent = o.text;
+      if (norm(new URL(o.href, location.href).pathname) === here) {
+        a.classList.add('is-current');
+        a.setAttribute('aria-current', 'page');
+      }
       li.appendChild(a);
       ul.appendChild(li);
     });
