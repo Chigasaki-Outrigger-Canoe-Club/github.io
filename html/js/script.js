@@ -63,12 +63,17 @@ window.addEventListener('scroll', () => {
 
 // ===============================
 // トップの動画（スライドショーの代わり）
-// スマホ（横幅 768px 以下）は軽いほうの動画を読み込む。動きを減らす設定の人には、最初の 1 枚（poster）だけ見せる
+// 縦向きのスマホは縦長の動画を読み込む。回線が遅い人・動きを減らす設定の人には、最初の 1 枚（poster）だけ見せる
 // ===============================
 (function () {
   const v = document.querySelector('.hero-video');
   if (!v) return;
   const sp = window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;   // 縦向きのスマホは縦長の動画
+  if (sp && v.dataset.posterSp) v.poster = v.dataset.posterSp;
+  // 回線が遅い人・データセーバーの人は、動画を読み込まずに写真（poster）だけ見せる
+  // （navigator.connection がないブラウザ（iPhone の Safari など）は、ふつうに動画を流す）
+  const net = navigator.connection;
+  if (net && (net.saveData || /(^|-)2g$|^3g$/.test(net.effectiveType || ''))) return;
   v.src = (sp && v.dataset.srcSp) || v.dataset.src;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   v.autoplay = true;

@@ -244,11 +244,13 @@ img { max-width: 100%; display: block; }
   margin-bottom: 32px;
 }
 
-/* スマホ（縦向き）：動画を横幅いっぱい・4:3 の形で見せる（PC の 16:9 より少し高い）。
-   動画は 4:3 に切り出したスマホ用（hero_sp.mp4、960×720）。引き延ばしはしない */
+/* スマホ（縦向き）：動画を画面いっぱいに見せる（2026-12-27）。
+   動画は縦長のスマホ用（hero_sp.mp4、1080×1350）。はみ出した左右は切れる */
 @media (max-width: 768px) and (orientation: portrait) {
   .hero {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: auto;
+    height: 100vh;
+    height: 100svh;   /* アドレスバーが出ているときの画面の高さ */
   }
 }
 /* スマホは SCROLL の印は出さない */
