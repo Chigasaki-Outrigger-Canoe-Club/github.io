@@ -105,10 +105,10 @@
     </header>
 
     <section class="hero">
-      <!-- トップの動画（横幅いっぱい・16:9 のまま全体を見せる）。PC は hero.mp4（元の画質のまま）、縦向きのスマホは軽い hero_sp.mp4 を script.js が選ぶ -->
+      <!-- トップの動画。PC は hero.mp4（横幅いっぱい・16:9）、縦向きのスマホは画面いっぱいに hero_sp.mp4（4:5）を script.js が選ぶ。回線が遅い・データセーバーの人には写真（poster）だけ見せる -->
       <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"
         poster="../../images/sites/TOP/hero_poster.webp"
-        data-src="../../images/sites/TOP/hero.mp4" data-src-sp="../../images/sites/TOP/hero_sp.mp4"></video>
+        data-src="../../images/sites/TOP/hero.mp4" data-src-sp="../../images/sites/TOP/hero_sp.mp4" data-poster-sp="../../images/sites/TOP/hero_poster_sp.webp"></video>
       <div class="scroll-indicator" aria-hidden="true"><div class="scroll-line"></div></div>
       <div class="hero-overlay">
         <div class="hero-copy fade-target">
